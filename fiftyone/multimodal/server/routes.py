@@ -12,6 +12,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 import fiftyone.multimodal.tags as fomt
+import fiftyone.multimodal.tags._temporal_tags as fota
 from fiftyone.core.tags import TemporalTagNotFoundError
 from fiftyone.multimodal.query import (
     resolve_playback_plan,
@@ -127,7 +128,7 @@ class SampleTagEndpoint(HTTPEndpoint):
         return {
             "tag": _serialize_temporal_tag(
                 _handle_temporal_tag_errors(
-                    lambda: fomt.update_temporal_tag(
+                    lambda: fota.update_temporal_tag(
                         dataset.select([sample_id]),
                         tag_id,
                         start=update["start"],
