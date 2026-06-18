@@ -205,6 +205,16 @@ export const isNativeMediaType = (
 };
 
 /**
+ * Returns true if the provided media type is the parquet-backed
+ * multimodal type.
+ *
+ * @param mediaType media type
+ */
+export const isMultimodal = (mediaType: string | null | undefined): boolean => {
+  return mediaType === MEDIA_TYPE_MULTIMODAL;
+};
+
+/**
  * Returns true if the provided set contains any media types which are
  * associated with FO3D.
  *
